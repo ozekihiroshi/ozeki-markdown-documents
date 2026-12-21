@@ -63,12 +63,21 @@ docker run --rm --user 0:0 \
     alpine:3.23 \
     sh -lc 'tar -xzf /tmp/wordpress.tar.gz --strip-components=1 -C /var/www/html && chown -R 33:33 /var/www/html'
 
+previous_mount=()
+if [[ "$wordpress_version" == 7.2 && "$php_version" == 8.2 ]]; then
+    previous="$download_dir/previous.zip"
+    curl -fsSL --retry 3 https://downloads.wordpress.org/plugin/ozeki-markdown-documents.0.1.3.zip -o "$previous"
+    printf '%s  %s\n' '039f5c110c5125d3751fb11de8376f358b0df5d61d25cc15a932c4f004d35c21' "$previous" | sha256sum -c -
+    previous_mount=(-v "$previous:/tmp/previous.zip:ro")
+fi
+
 wp() {
     docker run --rm \
         --user 33:33 \
         --network "$network" \
         -e HOME=/tmp \
         -v "$volume:/var/www/html" \
+        "${previous_mount[@]}" \
         -v "$release_zip:/tmp/ozeki-markdown-documents.zip:ro" \
         -v "$test_file:/tmp/test-mvp.php:ro" \
         -v "$(dirname "$test_file")/test-review-notices.php:/tmp/test-review-notices.php:ro" \
@@ -90,7 +99,12 @@ wp core install \
     --admin_password=ozmd-ci-only \
     --admin_email=ozmd@example.invalid \
     --skip-email
-wp plugin install /tmp/ozeki-markdown-documents.zip --activate
+if (( ${#previous_mount[@]} )); then
+    (source "$(dirname "${BASH_SOURCE[0]}")/check-upgrade.sh")
+else
+    wp plugin install /tmp/ozeki-markdown-documents.zip --activate
+fi
+test "$(wp plugin get ozeki-markdown-documents --field=version)" = 0.1.4
 
 test "$(wp core version)" = "$wordpress_version"
 wp plugin is-active ozeki-markdown-documents

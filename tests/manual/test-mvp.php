@@ -171,7 +171,10 @@ try {
         WP_PLUGIN_DIR . '/ozeki-markdown-documents/ozeki-markdown-documents.php'
     );
     $shortcode = new DocumentShortcode($renderer, $mermaidAssets, $mathAssets);
+    $mermaidAssets->registerFrontend();
+    $assert(!wp_style_is('ozmd-frontend', 'enqueued'), 'Document style loaded without a document.');
     $shortcodeHtml = $shortcode->render(['id' => $postId]);
+    $assert(wp_style_is('ozmd-frontend', 'enqueued'), 'Embedded document style was not loaded.');
     $assert(str_contains($shortcodeHtml, 'ozmd-document'), 'Shortcode wrapper is missing.');
     $assert(str_contains($shortcodeHtml, 'Portable Markdown'), 'Shortcode content is missing.');
     $assert(

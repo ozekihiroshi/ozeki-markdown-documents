@@ -71,7 +71,10 @@ php -l "${PLUGIN_FILE}" >/dev/null
 php -l "${ROOT_DIR}/uninstall.php" >/dev/null
 
 mkdir -p "${stage_dir}" "$(dirname "${scoped_dir}")" "$(dirname "${SCOPER_PHAR}")"
-rm -f "${ZIP_FILE}"
+if [[ -e "${ZIP_FILE}" ]]; then
+    echo "Refusing to replace existing archive: ${ZIP_FILE}" >&2
+    exit 1
+fi
 
 if ! printf '%s  %s\n' "${SCOPER_SHA256}" "${SCOPER_PHAR}" | sha256sum --status -c -; then
     download="${work_dir}/php-scoper.phar"
@@ -103,6 +106,15 @@ composer install \
     --no-interaction \
     --no-progress \
     --optimize-autoloader
+
+# Check the installed package before namespace isolation removes Composer metadata.
+php -r '
+    require $argv[1] . "/vendor/autoload.php";
+    $version = Composer\InstalledVersions::getVersion("league/commonmark");
+    if (!$version || version_compare($version, "2.10.15", "<")) {
+        throw new RuntimeException("Outdated CommonMark in staging");
+    }
+' "${stage_dir}"
 
 php -d memory_limit=1G "${SCOPER_PHAR}" add-prefix \
     --config="${ROOT_DIR}/scoper.inc.php" \

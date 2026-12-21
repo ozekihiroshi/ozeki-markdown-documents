@@ -69,7 +69,7 @@ Use a fenced Mermaid block:
         Source --> Public[Published document]
     ~~~
 
-Mermaid 11.17.2 is bundled locally. Diagram rendering uses strict security,
+Mermaid 13.0.0 is bundled locally. Diagram rendering uses strict security,
 disables HTML labels, limits diagram text and edge counts, and leaves the
 original code block visible when rendering fails. Pages without Mermaid
 diagrams do not load the Mermaid browser asset.

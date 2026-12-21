@@ -94,8 +94,22 @@ $assert(
     'The release Mermaid build command is missing or unexpected.'
 );
 
+// Pin the actual browser distributions, including code bundled upstream.
+foreach ([
+    'assets/vendor/mermaid/mermaid.min.js' => 'bf855332d909c8a5ec994c173e012110dea009ff1fc5d562cd736a76d4971bc5',
+    'assets/math-render.js' => '4d7aa10d349ebfe7fbba865ae262f26c00d0dc511b2ed13135b6986f7f0e4da0',
+] as $file => $expected) {
+    $assert(hash_file('sha256', $pluginDirectory . '/' . $file) === $expected, 'Unexpected renderer: ' . $file);
+}
+$lock = json_decode(file_get_contents($pluginDirectory . '/package-lock.json'), true, 512, JSON_THROW_ON_ERROR);
+foreach (['mermaid' => '13.0.0', 'katex' => '0.18.5', 'asciimath-parser' => '0.6.11'] as $name => $version) {
+    $assert(
+        ($package['devDependencies'][$name] ?? '') === $version
+        && ($lock['packages']['node_modules/' . $name]['version'] ?? '') === $version,
+        'Unexpected browser dependency: ' . $name
+    );
+}
 require $autoload;
-
 $assert(
     class_exists('OzekiMarkdownDocuments\\Plugin'),
     'Plugin class is not autoloadable from the release.'

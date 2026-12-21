@@ -20,7 +20,7 @@ use OzekiMarkdownDocuments\Rendering\MarkdownRenderer;
 
 final class Plugin
 {
-    public const VERSION = '0.1.3';
+    public const VERSION = '0.1.4';
 
     private static ?self $instance = null;
 

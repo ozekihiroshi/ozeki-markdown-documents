@@ -18,12 +18,7 @@
             securityLevel: 'strict',
             suppressErrorRendering: true,
             maxTextSize: 50000,
-            maxEdges: 500,
-            htmlLabels: false,
-            flowchart: {
-                htmlLabels: false,
-                useMaxWidth: true
-            }
+            maxEdges: 500
         });
 
         initialized = true;

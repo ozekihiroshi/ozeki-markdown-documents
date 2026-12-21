@@ -16,4 +16,4 @@ await copyFile(
     resolve(targetRoot, 'LICENSE')
 );
 
-console.log('Bundled Mermaid 11.17.2 assets.');
+console.log('Bundled Mermaid 13.0.0 assets.');

@@ -2,9 +2,9 @@
 Contributors: ozekihiroshi
 Tags: markdown, documentation, mermaid, latex, asciimath
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -205,6 +205,11 @@ contains flowchart, sequence, state, class, ER, Gantt, and pie examples.
 
 == Changelog ==
 
+= 0.1.4 =
+
+* Update CommonMark to 2.10.15 and the bundled Mermaid renderer to 13.0.0.
+* Load document styles only on document views and embeds. Test with WordPress 7.2.
+
 = 0.1.3 =
 
 * Check document visibility, passwords and basic WP-Members restrictions before direct and embedded display, including cached HTML.
@@ -230,6 +235,10 @@ contains flowchart, sequence, state, class, ER, Gantt, and pie examples.
 * Added interactive Markdown, Mermaid, and mathematics guides.
 
 == Upgrade Notice ==
+
+= 0.1.4 =
+
+Update the bundled renderers. Check existing diagrams after upgrading. Stored Markdown is preserved.
 
 = 0.1.3 =
 

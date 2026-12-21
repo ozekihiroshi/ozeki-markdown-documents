@@ -8,7 +8,7 @@ use OzekiMarkdownDocuments\Plugin;
 
 final class MermaidAssets
 {
-    public const MERMAID_VERSION = '11.17.2';
+    public const MERMAID_VERSION = '13.0.0';
 
     public function __construct(private readonly string $pluginFile)
     {
@@ -22,7 +22,10 @@ final class MermaidAssets
     public function registerFrontend(): void
     {
         $this->register();
-        wp_enqueue_style('ozmd-frontend');
+        if (is_singular(\OzekiMarkdownDocuments\Content\DocumentPostType::POST_TYPE)
+            || (is_singular() && has_shortcode((string) get_post_field('post_content', get_queried_object_id()), DocumentShortcode::TAG))) {
+            wp_enqueue_style('ozmd-frontend');
+        }
     }
 
     public function register(): void
