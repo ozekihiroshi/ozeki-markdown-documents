@@ -12,6 +12,7 @@ export keep the source portable.
 ## Get the plugin
 
 Ozeki Markdown Documents is published on [WordPress.org](https://wordpress.org/plugins/ozeki-markdown-documents/).
+Current release **[0.1.4](https://downloads.wordpress.org/plugin/ozeki-markdown-documents.0.1.4.zip)** updates CommonMark and Mermaid and limits document styles to views and embeds. See [release verification](docs/verification/0.1.4/README.md).
 In WordPress, open **Plugins > Add New**, search for **Ozeki Markdown Documents**,
 then install and activate it. You can also upload the ZIP from the directory.
 
